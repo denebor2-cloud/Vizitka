@@ -98,4 +98,1857 @@
 
     .logo-title {
       font-weight: 800;
- 
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: block;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.16s ease;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04130d;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .count-pill {
+      background: var(--accent);
+      color: #04130d;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Catalog dropdown bar */
+    .catalog-dropdown-wrap {
+      position: relative;
+    }
+
+    .catalog-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 270px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+    }
+
+    .catalog-menu.open {
+      display: block;
+    }
+
+    .cat-menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .cat-menu-item:hover {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    /* Hero & Promo Slider */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      padding: 16px 0 8px;
+    }
+
+    .sidebar-cats {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .sidebar-cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .sidebar-cat-btn:hover,
+    .sidebar-cat-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .promo-banner {
+      background: linear-gradient(125deg, #101927 0%, #0b131e 55%, #09241b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .promo-banner h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      line-height: 1.18;
+      max-width: 640px;
+    }
+
+    .promo-banner p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 580px;
+      font-size: 0.96rem;
+    }
+
+    .promo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    /* Main catalog layout */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      padding: 14px 0 44px;
+      align-items: start;
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .filter-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .filter-group {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-sm, select.input-sm, textarea.input-sm {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+    }
+
+    .check-inline {
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text) !important;
+      margin-bottom: 7px !important;
+    }
+
+    .check-inline input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.16s ease;
+    }
+
+    .product-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .product-thumb {
+      height: 148px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 12px;
+      overflow: hidden;
+      font-size: 2.6rem;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-sale {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .fav-toggle {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(8, 11, 16, 0.78);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .fav-toggle.active {
+      color: #f43f5e;
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .product-cat {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--accent);
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .in-stock {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .out-stock {
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .price-now {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Drawers & Modals */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    /* Admin section */
+    #adminSection {
+      padding: 28px 0 56px;
+      border-top: 2px solid var(--accent);
+      background: #090d14;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+    }
+
+    .admin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 90;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: #06080c;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .search-box {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .hero-grid,
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Доставка по Україні • Щоденна обробка замовлень</span>
+      <span>Контакт: <strong id="topContactEmail">denebor2@gmail.com</strong></span>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="logo-wrap" id="logoHomeBtn">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+          <path d="M10 13L18 9L26 13V23L18 27L10 23V13Z" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 18L17 21L23 15" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="logo-title" id="brandName">DENEBOR MARKET</span>
+          <span class="logo-sub" id="brandTagline">Маркетплейс</span>
+        </div>
+      </div>
+
+      <div class="catalog-dropdown-wrap">
+        <button type="button" class="btn btn-primary" id="catalogToggleBtn">☰ Каталог</button>
+        <div class="catalog-menu" id="catalogDropdownMenu"></div>
+      </div>
+
+      <form class="search-box" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Я шукаю товар, бренд або категорію..." autocomplete="off" />
+        <button type="submit">Знайти</button>
+      </form>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openOrdersBtn">
+          Замовлення <span class="count-pill" id="ordersCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="openCartBtn">
+          Кошик <span class="count-pill" id="cartCountBadge">0</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="adminAuthBtn">Адмін</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-grid">
+        <aside class="sidebar-cats" id="sidebarCategories"></aside>
+
+        <div class="promo-banner">
+          <div>
+            <span class="promo-tag" id="promoTag">Актуальна пропозиція</span>
+            <h1 id="promoTitle">Сотні товарів в одному каталозі з швидким замовленням</h1>
+            <p id="promoDesc">Обирай категорію, фільтруй за ціною та наявністю, додавай у кошик або керуй асортиментом через адмін-панель.</p>
+          </div>
+          <div class="promo-footer">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="#catalogSection" class="btn btn-primary" id="promoCta">Перейти до каталогу</a>
+              <button type="button" class="btn btn-outline" id="promoNextBtn">Наступний банер →</button>
+            </div>
+            <div class="dots" id="promoDots"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-layout" id="catalogSection">
+        <aside class="filter-panel">
+          <h3>Фільтри</h3>
+
+          <div class="filter-group">
+            <label>Ціна, ₴</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" id="minPriceInput" class="input-sm" placeholder="Від" min="0" />
+              <input type="number" id="maxPriceInput" class="input-sm" placeholder="До" min="0" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="check-inline">
+              <input type="checkbox" id="onlyInStockCheck" />
+              <span>Лише в наявності</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="onlySaleCheck" />
+              <span>Лише зі знижкою</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="onlyFavCheck" />
+              <span>Лише обрані</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" style="width: 100%;" id="resetFiltersBtn">
+            Скинути фільтри
+          </button>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div>
+              <strong id="activeCategoryTitle">Усі товари</strong>
+              <span style="color: var(--muted); font-size: 0.86rem; margin-left: 8px;" id="productsFoundCount"></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="sortSelect" style="font-size: 0.84rem; color: var(--muted);">Сортування:</label>
+              <select id="sortSelect" class="input-sm" style="width: auto;">
+                <option value="popular">За популярністю</option>
+                <option value="price_asc">Від дешевих до дорогих</option>
+                <option value="price_desc">Від дорогих до дешевих</option>
+                <option value="rating">За рейтингом</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Admin Panel -->
+    <section id="adminSection" class="hidden">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+          <div>
+            <h2 style="margin: 0;">Адмін-панель керування магазином</h2>
+            <div style="color: var(--muted); font-size: 0.86rem;">
+              Зміни зберігаються в localStorage; для закріплення на GitHub натисни «Експортувати index.html».
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportHtmlBtn">Експортувати index.html</button>
+            <button type="button" class="btn btn-outline btn-sm" id="lockAdminBtn">Вийти з адмінки</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="products">Товари</button>
+          <button type="button" class="tab-btn" data-tab="categories">Категорії</button>
+          <button type="button" class="tab-btn" data-tab="banners">Банери та бренд</button>
+          <button type="button" class="tab-btn" data-tab="orders">Замовлення</button>
+          <button type="button" class="tab-btn" data-tab="system">Безпека та бекап</button>
+        </div>
+
+        <!-- Tab: Products -->
+        <div class="admin-tab-content" id="tab-products">
+          <div class="admin-card">
+            <h3 style="margin: 0 0 12px;" id="prodFormTitle">Додати новий товар</h3>
+            <input type="hidden" id="editProdId" />
+            <div class="grid-2">
+              <div class="field">
+                <label for="pTitle">Назва товару</label>
+                <input type="text" id="pTitle" class="input-sm" placeholder="Наприклад: Бездротові навушники Pro" />
+              </div>
+              <div class="field">
+                <label for="pCategory">Категорія</label>
+                <select id="pCategory" class="input-sm"></select>
+              </div>
+              <div class="field">
+                <label for="pPrice">Ціна, ₴</label>
+                <input type="number" id="pPrice" class="input-sm" min="1" placeholder="2499" />
+              </div>
+              <div class="field">
+                <label for="pOldPrice">Стара ціна (необов'язково), ₴</label>
+                <input type="number" id="pOldPrice" class="input-sm" min="0" placeholder="2999" />
+              </div>
+              <div class="field">
+                <label for="pRating">Рейтинг (1–5)</label>
+                <input type="number" id="pRating" class="input-sm" step="0.1" min="1" max="5" value="4.8" />
+              </div>
+              <div class="field">
+                <label for="pEmoji">Іконка / емодзі або URL картинки</label>
+                <input type="text" id="pEmoji" class="input-sm" placeholder="🎧 або https://..." value="📦" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="pDesc">Короткий опис</label>
+              <textarea id="pDesc" class="input-sm" rows="2" placeholder="Характеристики та переваги товару"></textarea>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <label class="check-inline" style="margin: 0;">
+                <input type="checkbox" id="pInStock" checked />
+                <span>В наявності</span>
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" id="saveProdBtn">Зберегти товар</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelEditProdBtn">Очистити форму</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 style="margin: 0 0 10px;">Список товарів</h3>
+            <div id="adminProductsList"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Categories -->
+        <div class="admin-tab-content hidden" id="tab-categories">
+          <div class="admin-card">
+            <h3 style="margin: 0 0 12px;">Керування категоріями</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+              <input type="text" id="newCatName" class="input-sm" style="max-width: 280px;" placeholder="Назва нової категорії" />
+              <button type="button" class="btn btn-primary btn-sm" id="addCatBtn">Додати категорію</button>
+            </div>
+            <div id="adminCategoriesList"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Banners & Brand -->
+        <div class="admin-tab-content hidden" id="tab-banners">
+          <div class="admin-card">
+            <h3 style="margin: 0 0 12px;">Налаштування бренду та головного банера</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgBrandName">Назва магазину</label>
+                <input type="text" id="cfgBrandName" class="input-sm" />
+              </div>
+              <div class="field">
+                <label for="cfgEmail">Контактний email</label>
+                <input type="text" id="cfgEmail" class="input-sm" />
+              </div>
+              <div class="field">
+                <label for="cfgBannerTitle">Заголовок активного банера</label>
+                <input type="text" id="cfgBannerTitle" class="input-sm" />
+              </div>
+              <div class="field">
+                <label for="cfgBannerTag">Мітка банера</label>
+                <input type="text" id="cfgBannerTag" class="input-sm" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfgBannerDesc">Опис банера</label>
+              <textarea id="cfgBannerDesc" class="input-sm" rows="2"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="saveBrandBannerBtn">Зберегти налаштування</button>
+          </div>
+        </div>
+
+        <!-- Tab: Orders -->
+        <div class="admin-tab-content hidden" id="tab-orders">
+          <div class="admin-card">
+            <h3 style="margin: 0 0 12px;">Замовлення клієнтів</h3>
+            <div id="adminOrdersList"></div>
+          </div>
+        </div>
+
+        <!-- Tab: System -->
+        <div class="admin-tab-content hidden" id="tab-system">
+          <div class="admin-card">
+            <h3 style="margin: 0 0 12px;">Пароль адміністратора та резервна копія</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgAdminPass">Пароль адмін-панелі</label>
+                <input type="text" id="cfgAdminPass" class="input-sm" />
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+              <button type="button" class="btn btn-primary btn-sm" id="savePassBtn">Оновити пароль</button>
+              <button type="button" class="btn btn-outline btn-sm" id="downloadJsonBtn">Експорт JSON</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetStoreBtn">Скинути до стартового стану</button>
+            </div>
+            <div class="field">
+              <label for="exportHtmlOutput">Згенерований код index.html (скопіюй і встав у файл на GitHub)</label>
+              <textarea id="exportHtmlOutput" class="input-sm" rows="8" style="font-family: monospace; font-size: 0.78rem;"></textarea>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="copyExportHtmlBtn">Копіювати згенерований HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop">
+    <div class="drawer">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+        <h3 style="margin: 0;">Кошик</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeCartBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <div style="display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 700; margin-bottom: 10px;">
+          <span>Разом:</span>
+          <span id="cartTotalPrice">0 ₴</span>
+        </div>
+        <button type="button" class="btn btn-primary" style="width: 100%;" id="openCheckoutBtn">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop">
+    <div class="modal" id="productModalContent"></div>
+  </div>
+
+  <!-- Checkout / Orders Modal -->
+  <div class="modal-backdrop" id="ordersModalBackdrop">
+    <div class="modal" id="ordersModalContent"></div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <span id="footerBrand">DENEBOR MARKET • Каталог товарів</span>
+      <span id="footerEmail">denebor2@gmail.com</span>
+    </div>
+  </footer>
+
+  <script id="STORE_INITIAL_DATA" type="application/json">
+  {
+    "brandName": "DENEBOR MARKET",
+    "brandTagline": "Маркетплейс",
+    "email": "denebor2@gmail.com",
+    "adminPass": "admin2026",
+    "categories": [
+      { "id": "electronics", "name": "Електроніка та гаджети" },
+      { "id": "home", "name": "Дім і кухня" },
+      { "id": "tools", "name": "Інструменти та авто" },
+      { "id": "sport", "name": "Спорт та відпочинок" },
+      { "id": "office", "name": "Офіс та аксесуари" }
+    ],
+    "banners": [
+      {
+        "tag": "Хіт сезону",
+        "title": "Сотні товарів в одному каталозі з швидким замовленням",
+        "desc": "Фільтруй за ціною та наявністю, додавай у кошик або керуй асортиментом через адмін-панель.",
+        "cta": "Перейти до каталогу"
+      },
+      {
+        "tag": "Спеціальні пропозиції",
+        "title": "Знижки на популярні позиції щотижня",
+        "desc": "Актуальні ціни, картки зі швидким переглядом та миттєве оформлення замовлення.",
+        "cta": "Дивитись товари"
+      }
+    ],
+    "products": [
+      {
+        "id": "p1",
+        "title": "Бездротові навушники ANC Studio",
+        "category": "electronics",
+        "price": 2499,
+        "oldPrice": 2999,
+        "rating": 4.9,
+        "inStock": true,
+        "popular": 100,
+        "emoji": "🎧",
+        "desc": "Активне шумозаглушення, до 35 годин автономної роботи та швидке підключення."
+      },
+      {
+        "id": "p2",
+        "title": "Смарт-годинник Pulse AMOLED",
+        "category": "electronics",
+        "price": 3190,
+        "oldPrice": 0,
+        "rating": 4.7,
+        "inStock": true,
+        "popular": 92,
+        "emoji": "⌚",
+        "desc": "Моніторинг активності, сповіщення зі смартфона та захист від води."
+      },
+      {
+        "id": "p3",
+        "title": "Електрочайник скляний 1.7 л",
+        "category": "home",
+        "price": 1150,
+        "oldPrice": 1390,
+        "rating": 4.8,
+        "inStock": true,
+        "popular": 85,
+        "emoji": "🫖",
+        "desc": "Швидке нагрівання, прихований нагрівальний елемент і автовимкнення."
+      },
+      {
+        "id": "p4",
+        "title": "Набір викруток прецизійний 38 в 1",
+        "category": "tools",
+        "price": 780,
+        "oldPrice": 0,
+        "rating": 4.9,
+        "inStock": true,
+        "popular": 88,
+        "emoji": "🛠️",
+        "desc": "Магнітний тримач та змінні насадки для електроніки, окулярів і дрібного ремонту."
+      },
+      {
+        "id": "p5",
+        "title": "Рюкзак міський вологозахисний 24 л",
+        "category": "office",
+        "price": 1690,
+        "oldPrice": 1990,
+        "rating": 4.6,
+        "inStock": true,
+        "popular": 79,
+        "emoji": "🎒",
+        "desc": "Відділення для ноутбука 15.6 дюйма, ергономічна спинка та кишені для аксесуарів."
+      },
+      {
+        "id": "p6",
+        "title": "Килимок для фітнесу та йоги Pro",
+        "category": "sport",
+        "price": 920,
+        "oldPrice": 0,
+        "rating": 4.5,
+        "inStock": false,
+        "popular": 65,
+        "emoji": "🧘",
+        "desc": "Нековзна поверхня, оптимальна товщина для тренувань вдома та в залі."
+      }
+    ],
+    "orders": []
+  }
+  </script>
+
+  <script>
+    const STORE_KEY = "denebor_market_store_v1";
+
+    function loadDefaultStore() {
+      return JSON.parse(document.getElementById("STORE_INITIAL_DATA").textContent);
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return loadDefaultStore();
+        return { ...loadDefaultStore(), ...JSON.parse(raw) };
+      } catch (err) {
+        return loadDefaultStore();
+      }
+    }
+
+    let store = loadStore();
+    let cart = JSON.parse(localStorage.getItem(STORE_KEY + "_cart") || "[]");
+    let favorites = JSON.parse(localStorage.getItem(STORE_KEY + "_fav") || "[]");
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let activeBannerIdx = 0;
+    let adminAuthenticated = false;
+
+    function persistStore() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    }
+
+    function persistCart() {
+      localStorage.setItem(STORE_KEY + "_cart", JSON.stringify(cart));
+    }
+
+    function persistFav() {
+      localStorage.setItem(STORE_KEY + "_fav", JSON.stringify(favorites));
+    }
+
+    function notify(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => {
+        box.style.display = "none";
+      }, 2400);
+    }
+
+    function formatPrice(num) {
+      return Number(num || 0).toLocaleString("uk-UA") + " ₴";
+    }
+
+    function getCategoryName(catId) {
+      const found = store.categories.find(c => c.id === catId);
+      return found ? found.name : "Інше";
+    }
+
+    function renderHeaderAndBanner() {
+      document.title = store.brandName + " — Інтернет-магазин";
+      document.getElementById("brandName").textContent = store.brandName;
+      document.getElementById("brandTagline").textContent = store.brandTagline;
+      document.getElementById("topContactEmail").textContent = store.email;
+      document.getElementById("footerBrand").textContent = store.brandName + " • Каталог товарів";
+      document.getElementById("footerEmail").textContent = store.email;
+
+      const banners = store.banners.length ? store.banners : loadDefaultStore().banners;
+      if (activeBannerIdx >= banners.length) activeBannerIdx = 0;
+      const b = banners[activeBannerIdx];
+
+      document.getElementById("promoTag").textContent = b.tag;
+      document.getElementById("promoTitle").textContent = b.title;
+      document.getElementById("promoDesc").textContent = b.desc;
+      document.getElementById("promoCta").textContent = b.cta || "Перейти до каталогу";
+
+      const dotsWrap = document.getElementById("promoDots");
+      dotsWrap.innerHTML = banners.map((_, idx) => `
+        <button type="button" class="dot ${idx === activeBannerIdx ? "active" : ""}" data-bidx="${idx}" aria-label="Банер ${idx + 1}"></button>
+      `).join("");
+
+      dotsWrap.querySelectorAll(".dot").forEach(d => {
+        d.addEventListener("click", () => {
+          activeBannerIdx = Number(d.dataset.bidx);
+          renderHeaderAndBanner();
+        });
+      });
+    }
+
+    function renderCategories() {
+      const catCounts = {};
+      store.products.forEach(p => {
+        catCounts[p.category] = (catCounts[p.category] || 0) + 1;
+      });
+
+      const items = [
+        { id: "all", name: "Усі товари", count: store.products.length },
+        ...store.categories.map(c => ({ id: c.id, name: c.name, count: catCounts[c.id] || 0 }))
+      ];
+
+      document.getElementById("sidebarCategories").innerHTML = items.map(item => `
+        <button type="button" class="sidebar-cat-btn ${activeCategory === item.id ? "active" : ""}" data-cat="${escapeAttr(item.id)}">
+          <span>${escapeHtml(item.name)}</span>
+          <span style="color: var(--muted); font-size: 0.8rem;">${item.count}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("catalogDropdownMenu").innerHTML = items.map(item => `
+        <button type="button" class="cat-menu-item" data-cat="${escapeAttr(item.id)}">
+          <span>${escapeHtml(item.name)}</span>
+          <span style="color: var(--muted); font-size: 0.78rem;">${item.count}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          document.getElementById("catalogDropdownMenu").classList.remove("open");
+          renderCategories();
+          renderProducts();
+          document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const pCatSel = document.getElementById("pCategory");
+      if (pCatSel) {
+        pCatSel.innerHTML = store.categories.map(c => `
+          <option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>
+        `).join("");
+      }
+    }
+
+    function getFilteredProducts() {
+      const minP = Number(document.getElementById("minPriceInput").value) || 0;
+      const maxP = Number(document.getElementById("maxPriceInput").value) || Infinity;
+      const onlyStock = document.getElementById("onlyInStockCheck").checked;
+      const onlySale = document.getElementById("onlySaleCheck").checked;
+      const onlyFav = document.getElementById("onlyFavCheck").checked;
+      const sortBy = document.getElementById("sortSelect").value;
+      const q = searchQuery.trim().toLowerCase();
+
+      let list = store.products.filter(p => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (p.price < minP || p.price > maxP) return false;
+        if (onlyStock && !p.inStock) return false;
+        if (onlySale && !(p.oldPrice && p.oldPrice > p.price)) return false;
+        if (onlyFav && !favorites.includes(p.id)) return false;
+        if (q) {
+          const hay = `${p.title} ${p.desc} ${getCategoryName(p.category)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === "price_asc") list.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price_desc") list.sort((a, b) => b.price - a.price);
+      else if (sortBy === "rating") list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      else list.sort((a, b) => (b.popular || 0) - (a.popular || 0));
+
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      const catTitle = activeCategory === "all" ? "Усі товари" : getCategoryName(activeCategory);
+      document.getElementById("activeCategoryTitle").textContent = catTitle;
+      document.getElementById("productsFoundCount").textContent = `(${list.length})`;
+
+      const grid = document.getElementById("productsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="admin-card" style="grid-column: 1 / -1;">За обраними параметрами товарів не знайдено.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const hasSale = p.oldPrice && p.oldPrice > p.price;
+        const isFav = favorites.includes(p.id);
+        const thumbHtml = /^https?:\/\//i.test(p.emoji || "")
+          ? `<img src="${escapeAttr(p.emoji)}" alt="${escapeAttr(p.title)}" />`
+          : `<span>${escapeHtml(p.emoji || "📦")}</span>`;
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-thumb">
+                ${thumbHtml}
+                ${hasSale ? `<span class="badge-sale">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ""}
+                <button type="button" class="fav-toggle ${isFav ? "active" : ""}" data-fav="${escapeAttr(p.id)}" title="В обране">
+                  ${isFav ? "♥" : "♡"}
+                </button>
+              </div>
+              <div class="product-cat">${escapeHtml(getCategoryName(p.category))}</div>
+              <h3 class="product-title" data-quick="${escapeAttr(p.id)}">${escapeHtml(p.title)}</h3>
+              <div class="product-meta">
+                <span>★ ${Number(p.rating || 4.8).toFixed(1)}</span>
+                <span class="${p.inStock ? "in-stock" : "out-stock"}">${p.inStock ? "В наявності" : "Немає"}</span>
+              </div>
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price-now">${formatPrice(p.price)}</span>
+                ${hasSale ? `<span class="price-old">${formatPrice(p.oldPrice)}</span>` : ""}
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" data-buy="${escapeAttr(p.id)}" ${!p.inStock ? "disabled" : ""}>
+                  ${p.inStock ? "Купити" : "Немає"}
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick="${escapeAttr(p.id)}">Огляд</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-buy]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.buy));
+      });
+
+      grid.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", () => toggleFavorite(btn.dataset.fav));
+      });
+
+      grid.querySelectorAll("[data-quick]").forEach(el => {
+        el.addEventListener("click", () => openProductModal(el.dataset.quick));
+      });
+    }
+
+    function addToCart(prodId) {
+      const prod = store.products.find(p => p.id === prodId);
+      if (!prod || !prod.inStock) return;
+      const item = cart.find(c => c.id === prodId);
+      if (item) item.qty += 1;
+      else cart.push({ id: prodId, qty: 1 });
+      persistCart();
+      updateBadges();
+      notify("Додано до кошика: " + prod.title);
+    }
+
+    function toggleFavorite(prodId) {
+      if (favorites.includes(prodId)) {
+        favorites = favorites.filter(id => id !== prodId);
+        notify("Прибрано з обраного");
+      } else {
+        favorites.push(prodId);
+        notify("Додано до обраного");
+      }
+      persistFav();
+      renderProducts();
+    }
+
+    function updateBadges() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = String(totalQty);
+      document.getElementById("ordersCountBadge").textContent = String(store.orders.length);
+    }
+
+    function renderCartDrawer() {
+      const wrap = document.getElementById("cartItemsContainer");
+      let total = 0;
+
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color: var(--muted);">Кошик порожній. Обери товар у каталозі.</p>`;
+        document.getElementById("cartTotalPrice").textContent = formatPrice(0);
+        return;
+      }
+
+      wrap.innerHTML = cart.map(item => {
+        const prod = store.products.find(p => p.id === item.id);
+        if (!prod) return "";
+        const sum = prod.price * item.qty;
+        total += sum;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight: 600; font-size: 0.9rem;">${escapeHtml(prod.title)}</div>
+              <div style="color: var(--muted); font-size: 0.8rem;">${formatPrice(prod.price)} × ${item.qty} = <strong>${formatPrice(sum)}</strong></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+              <button type="button" class="btn btn-outline btn-sm" data-dec="${escapeAttr(item.id)}">−</button>
+              <button type="button" class="btn btn-outline btn-sm" data-inc="${escapeAttr(item.id)}">+</button>
+              <button type="button" class="btn btn-danger btn-sm" data-rm="${escapeAttr(item.id)}">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalPrice").textContent = formatPrice(total);
+
+      wrap.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => {
+        const it = cart.find(x => x.id === b.dataset.inc);
+        if (it) { it.qty += 1; persistCart(); updateBadges(); renderCartDrawer(); }
+      }));
+      wrap.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => {
+        const it = cart.find(x => x.id === b.dataset.dec);
+        if (it) {
+          it.qty -= 1;
+          if (it.qty <= 0) cart = cart.filter(x => x.id !== b.dataset.dec);
+          persistCart(); updateBadges(); renderCartDrawer();
+        }
+      }));
+      wrap.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
+        cart = cart.filter(x => x.id !== b.dataset.rm);
+        persistCart(); updateBadges(); renderCartDrawer();
+      }));
+    }
+
+    function openProductModal(prodId) {
+      const p = store.products.find(x => x.id === prodId);
+      if (!p) return;
+      const modal = document.getElementById("productModalContent");
+      modal.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+          <div>
+            <div style="color: var(--muted); font-size: 0.82rem;">${escapeHtml(getCategoryName(p.category))} • ★ ${Number(p.rating || 4.8).toFixed(1)}</div>
+            <h3 style="margin: 4px 0 10px;">${escapeHtml(p.title)}</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="closeProdModalBtn">✕</button>
+        </div>
+        <p style="color: var(--muted); margin: 0 0 14px;">${escapeHtml(p.desc || "Опис товару відсутній.")}</p>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div style="font-size: 1.35rem; font-weight: 800;">${formatPrice(p.price)}</div>
+          <button type="button" class="btn btn-primary" id="modalBuyBtn" ${!p.inStock ? "disabled" : ""}>
+            ${p.inStock ? "Додати до кошика" : "Немає в наявності"}
+          </button>
+        </div>
+      `;
+      document.getElementById("productModalBackdrop").classList.add("open");
+      document.getElementById("closeProdModalBtn").addEventListener("click", () => {
+        document.getElementById("productModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("modalBuyBtn")?.addEventListener("click", () => {
+        addToCart(p.id);
+        document.getElementById("productModalBackdrop").classList.remove("open");
+      });
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) {
+        notify("Кошик порожній");
+        return;
+      }
+      const total = cart.reduce((sum, item) => {
+        const p = store.products.find(x => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      const modal = document.getElementById("ordersModalContent");
+      modal.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="margin: 0;">Оформлення замовлення</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="closeOrdersModalBtn">✕</button>
+        </div>
+        <form id="checkoutForm">
+          <div class="field">
+            <label for="ordName">Ім'я та прізвище</label>
+            <input type="text" id="ordName" class="input-sm" required placeholder="Олександр Коваленко" />
+          </div>
+          <div class="field">
+            <label for="ordPhone">Телефон або Telegram</label>
+            <input type="text" id="ordPhone" class="input-sm" required placeholder="+380..." />
+          </div>
+          <div class="field">
+            <label for="ordCity">Місто / відділення доставки</label>
+            <input type="text" id="ordCity" class="input-sm" required placeholder="Одеса, відділення №1" />
+          </div>
+          <div style="display: flex; justify-content: space-between; font-weight: 700; margin: 12px 0;">
+            <span>До сплати:</span>
+            <span>${formatPrice(total)}</span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Підтвердити замовлення</button>
+        </form>
+      `;
+      document.getElementById("ordersModalBackdrop").classList.add("open");
+      document.getElementById("closeOrdersModalBtn").addEventListener("click", () => {
+        document.getElementById("ordersModalBackdrop").classList.remove("open");
+      });
+
+      document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const itemsSnapshot = cart.map(c => {
+          const p = store.products.find(x => x.id === c.id);
+          return { title: p ? p.title : c.id, price: p ? p.price : 0, qty: c.qty };
+        });
+        const newOrder = {
+          id: "ORD-" + String(Date.now()).slice(-6),
+          customer: document.getElementById("ordName").value.trim(),
+          phone: document.getElementById("ordPhone").value.trim(),
+          address: document.getElementById("ordCity").value.trim(),
+          items: itemsSnapshot,
+          total,
+          status: "Нове",
+          createdAt: new Date().toLocaleString("uk-UA")
+        };
+        store.orders.unshift(newOrder);
+        persistStore();
+        cart = [];
+        persistCart();
+        updateBadges();
+        renderCartDrawer();
+        document.getElementById("ordersModalBackdrop").classList.remove("open");
+        document.getElementById("cartDrawerBackdrop").classList.remove("open");
+        if (adminAuthenticated) renderAdminPanel();
+        notify("Замовлення " + newOrder.id + " оформлено!");
+      });
+    }
+
+    function openOrdersHistoryModal() {
+      const modal = document.getElementById("ordersModalContent");
+      const listHtml = !store.orders.length
+        ? `<p style="color: var(--muted);">Історія замовлень поки порожня.</p>`
+        : store.orders.map(o => `
+          <div class="list-row">
+            <div>
+              <strong>${escapeHtml(o.id)}</strong> • <span style="color: var(--accent);">${escapeHtml(o.status)}</span>
+              <div style="color: var(--muted); font-size: 0.82rem;">${escapeHtml(o.createdAt)} • ${formatPrice(o.total)}</div>
+            </div>
+            <div style="font-size: 0.84rem; color: var(--muted);">${escapeHtml(o.address)}</div>
+          </div>
+        `).join("");
+
+      modal.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="margin: 0;">Мої замовлення</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="closeOrdersModalBtn">✕</button>
+        </div>
+        ${listHtml}
+      `;
+      document.getElementById("ordersModalBackdrop").classList.add("open");
+      document.getElementById("closeOrdersModalBtn").addEventListener("click", () => {
+        document.getElementById("ordersModalBackdrop").classList.remove("open");
+      });
+    }
+
+    /* Admin logic */
+    document.getElementById("adminAuthBtn").addEventListener("click", () => {
+      if (adminAuthenticated) {
+        document.getElementById("adminSection").classList.remove("hidden");
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const pass = prompt("Введіть пароль адміністратора:");
+      if (pass === null) return;
+      if (pass === store.adminPass) {
+        adminAuthenticated = true;
+        document.getElementById("adminSection").classList.remove("hidden");
+        renderAdminPanel();
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+        notify("Вхід в адмін-панель успішний");
+      } else {
+        notify("Невірний пароль");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      adminAuthenticated = false;
+      document.getElementById("adminSection").classList.add("hidden");
+      notify("Вихід з адмін-панелі виконано");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.add("hidden"));
+        document.getElementById("tab-" + tab.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    function renderAdminPanel() {
+      renderCategories();
+      const b = store.banners[activeBannerIdx] || store.banners[0];
+      document.getElementById("cfgBrandName").value = store.brandName;
+      document.getElementById("cfgEmail").value = store.email;
+      document.getElementById("cfgBannerTitle").value = b ? b.title : "";
+      document.getElementById("cfgBannerTag").value = b ? b.tag : "";
+      document.getElementById("cfgBannerDesc").value = b ? b.desc : "";
+      document.getElementById("cfgAdminPass").value = store.adminPass;
+
+      document.getElementById("adminProductsList").innerHTML = store.products.map(p => `
+        <div class="list-row">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong> — <span>${formatPrice(p.price)}</span>
+            <span style="color: var(--muted); font-size: 0.8rem;">(${escapeHtml(getCategoryName(p.category))})</span>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn btn-outline btn-sm" data-editp="${escapeAttr(p.id)}">Редагувати</button>
+            <button type="button" class="btn btn-danger btn-sm" data-delp="${escapeAttr(p.id)}">Видалити</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-editp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = store.products.find(x => x.id === btn.dataset.editp);
+          if (!p) return;
+          document.getElementById("editProdId").value = p.id;
+          document.getElementById("prodFormTitle").textContent = "Редагувати товар";
+          document.getElementById("pTitle").value = p.title;
+          document.getElementById("pCategory").value = p.category;
+          document.getElementById("pPrice").value = p.price;
+          document.getElementById("pOldPrice").value = p.oldPrice || "";
+          document.getElementById("pRating").value = p.rating || 4.8;
+          document.getElementById("pEmoji").value = p.emoji || "📦";
+          document.getElementById("pDesc").value = p.desc || "";
+          document.getElementById("pInStock").checked = Boolean(p.inStock);
+        });
+      });
+
+      document.querySelectorAll("[data-delp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          store.products = store.products.filter(x => x.id !== btn.dataset.delp);
+          persistStore();
+          renderCategories();
+          renderProducts();
+          renderAdminPanel();
+          notify("Товар видалено");
+        });
+      });
+
+      document.getElementById("adminCategoriesList").innerHTML = store.categories.map(c => `
+        <div class="list-row">
+          <strong>${escapeHtml(c.name)}</strong>
+          <button type="button" class="btn btn-danger btn-sm" data-delcat="${escapeAttr(c.id)}">Видалити</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-delcat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (store.categories.length <= 1) {
+            notify("Має залишатися хоча б одна категорія");
+            return;
+          }
+          store.categories = store.categories.filter(x => x.id !== btn.dataset.delcat);
+          persistStore();
+          renderCategories();
+          renderProducts();
+          renderAdminPanel();
+          notify("Категорію видалено");
+        });
+      });
+
+      document.getElementById("adminOrdersList").innerHTML = !store.orders.length
+        ? `<p style="color: var(--muted);">Замовлень ще немає.</p>`
+        : store.orders.map(o => `
+          <div class="list-row">
+            <div>
+              <strong>${escapeHtml(o.id)}</strong> • ${escapeHtml(o.customer)} (${escapeHtml(o.phone)})
+              <div style="color: var(--muted); font-size: 0.82rem;">${escapeHtml(o.address)} • ${formatPrice(o.total)}</div>
+            </div>
+            <select class="input-sm" style="width: auto;" data-ordstatus="${escapeAttr(o.id)}">
+              <option value="Нове" ${o.status === "Нове" ? "selected" : ""}>Нове</option>
+              <option value="Підтверджено" ${o.status === "Підтверджено" ? "selected" : ""}>Підтверджено</option>
+              <option value="Відправлено" ${o.status === "Відправлено" ? "selected" : ""}>Відправлено</option>
+              <option value="Виконано" ${o.status === "Виконано" ? "selected" : ""}>Виконано</option>
+            </select>
+          </div>
+        `).join("");
+
+      document.querySelectorAll("[data-ordstatus]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const ord = store.orders.find(x => x.id === sel.dataset.ordstatus);
+          if (ord) {
+            ord.status = sel.value;
+            persistStore();
+            notify("Статус замовлення оновлено");
+          }
+        });
+      });
+    }
+
+    document.getElementById("saveProdBtn").addEventListener("click", () => {
+      const title = document.getElementById("pTitle").value.trim();
+      const price = Number(document.getElementById("pPrice").value);
+      if (!title || !price) {
+        notify("Вкажи назву та ціну товару");
+        return;
+      }
+      const editId = document.getElementById("editProdId").value;
+      const payload = {
+        id: editId || ("p_" + Date.now()),
+        title,
+        category: document.getElementById("pCategory").value,
+        price,
+        oldPrice: Number(document.getElementById("pOldPrice").value) || 0,
+        rating: Number(document.getElementById("pRating").value) || 4.8,
+        inStock: document.getElementById("pInStock").checked,
+        popular: editId ? (store.products.find(x => x.id === editId)?.popular || 75) : Date.now() % 1000,
+        emoji: document.getElementById("pEmoji").value.trim() || "📦",
+        desc: document.getElementById("pDesc").value.trim()
+      };
+
+      if (editId) {
+        store.products = store.products.map(x => x.id === editId ? payload : x);
+        notify("Товар оновлено");
+      } else {
+        store.products.unshift(payload);
+        notify("Товар додано");
+      }
+
+      persistStore();
+      clearProdForm();
+      renderCategories();
+      renderProducts();
+      renderAdminPanel();
+    });
+
+    function clearProdForm() {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("prodFormTitle").textContent = "Додати новий товар";
+      document.getElementById("pTitle").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pOldPrice").value = "";
+      document.getElementById("pRating").value = "4.8";
+      document.getElementById("pEmoji").value = "📦";
+      document.getElementById("pDesc").value = "";
+      document.getElementById("pInStock").checked = true;
+    }
+
+    document.getElementById("cancelEditProdBtn").addEventListener("click", clearProdForm);
+
+    document.getElementById("addCatBtn").addEventListener("click", () => {
+      const name = document.getElementById("newCatName").value.trim();
+      if (!name) return;
+      const id = "cat_" + Date.now();
+      store.categories.push({ id, name });
+      document.getElementById("newCatName").value = "";
+      persistStore();
+      renderCategories();
+      renderAdminPanel();
+      notify("Категорію додано");
+    });
+
+    document.getElementById("saveBrandBannerBtn").addEventListener("click", () => {
+      store.brandName = document.getElementById("cfgBrandName").value.trim() || store.brandName;
+      store.email = document.getElementById("cfgEmail").value.trim() || store.email;
+      if (!store.banners.length) store.banners = loadDefaultStore().banners;
+      store.banners[activeBannerIdx] = {
+        ...store.banners[activeBannerIdx],
+        tag: document.getElementById("cfgBannerTag").value.trim() || "Акція",
+        title: document.getElementById("cfgBannerTitle").value.trim() || store.banners[activeBannerIdx].title,
+        desc: document.getElementById("cfgBannerDesc").value.trim() || store.banners[activeBannerIdx].desc
+      };
+      persistStore();
+      renderHeaderAndBanner();
+      notify("Налаштування бренду та банера збережено");
+    });
+
+    document.getElementById("savePassBtn").addEventListener("click", () => {
+      const nextPass = document.getElementById("cfgAdminPass").value.trim();
+      if (!nextPass) return;
+      store.adminPass = nextPass;
+      persistStore();
+      notify("Пароль адміністратора оновлено");
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "denebor-market-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      notify("JSON-бекап завантажено");
+    });
+
+    document.getElementById("resetStoreBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORE_KEY);
+      store = loadDefaultStore();
+      renderHeaderAndBanner();
+      renderCategories();
+      renderProducts();
+      renderAdminPanel();
+      updateBadges();
+      notify("Дані скинуто до стартового стану");
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      const cleanStore = { ...store, orders: [] };
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#adminSection")?.classList.add("hidden");
+      const dataEl = clone.querySelector("#STORE_INITIAL_DATA");
+      if (dataEl) dataEl.textContent = "\n" + JSON.stringify(cleanStore, null, 2) + "\n  ";
+      const htmlCode = "<!DOCTYPE html>\n" + clone.outerHTML;
+      document.getElementById("exportHtmlOutput").value = htmlCode;
+      document.querySelector('[data-tab="system"]')?.click();
+      notify("Згенеровано оновлений код index.html");
+    });
+
+    document.getElementById("copyExportHtmlBtn").addEventListener("click", () => {
+      const val = document.getElementById("exportHtmlOutput").value;
+      if (!val) return;
+      navigator.clipboard?.writeText(val);
+      notify("Код index.html скопійовано");
+    });
+
+    /* UI Events */
+    document.getElementById("catalogToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("catalogDropdownMenu").classList.toggle("open");
+    });
+
+    document.addEventListener("click", () => {
+      document.getElementById("catalogDropdownMenu").classList.remove("open");
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = document.getElementById("searchInput").value;
+      renderProducts();
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    ["minPriceInput", "maxPriceInput", "onlyInStockCheck", "onlySaleCheck", "onlyFavCheck", "sortSelect"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderProducts);
+      document.getElementById(id).addEventListener("change", renderProducts);
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeCategory = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("minPriceInput").value = "";
+      document.getElementById("maxPriceInput").value = "";
+      document.getElementById("onlyInStockCheck").checked = false;
+      document.getElementById("onlySaleCheck").checked = false;
+      document.getElementById("onlyFavCheck").checked = false;
+      document.getElementById("sortSelect").value = "popular";
+      renderCategories();
+      renderProducts();
+    });
+
+    document.getElementById("promoNextBtn").addEventListener("click", () => {
+      const total = store.banners.length || 1;
+      activeBannerIdx = (activeBannerIdx + 1) % total;
+      renderHeaderAndBanner();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartDrawer();
+      document.getElementById("cartDrawerBackdrop").classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawerBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("cartDrawerBackdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+    });
+
+    document.getElementById("openCheckoutBtn").addEventListener("click", openCheckoutModal);
+    document.getElementById("openOrdersBtn").addEventListener("click", openOrdersHistoryModal);
+
+    document.getElementById("logoHomeBtn").addEventListener("click", () => {
+      activeCategory = "all";
+      renderCategories();
+      renderProducts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    renderHeaderAndBanner();
+    renderCategories();
+    renderProducts();
+    updateBadges();
+  </script>
+</body>
+</html>
