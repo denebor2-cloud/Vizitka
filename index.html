@@ -1,709 +1,983 @@
-
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вадим Соловйов — Розробник сайтів та цифрових рішень за допомогою ШІ</title>
-    <!-- Підключення Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Підключення шрифту Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0B0D12;
-            color: #F8FAFC;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вадим Соловйов — Сайти-візитки та сторінки для бізнесу</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2334;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #4f8cff;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
 
-        /* Декоративні графітові та золотисті світлові акценти на фоні */
-        .ambient-glow-1 {
-            position: fixed;
-            top: -12%;
-            right: -8%;
-            width: 480px;
-            height: 480px;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(11, 13, 18, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .ambient-glow-2 {
-            position: fixed;
-            bottom: -15%;
-            left: -10%;
-            width: 520px;
-            height: 520px;
-            background: radial-gradient(circle, rgba(251, 191, 36, 0.09) 0%, rgba(11, 13, 18, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Тонка фонова сітка */
-        .bg-grid {
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 48px 48px;
-        }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
 
-        /* Скляні картки (Glassmorphism) */
-        .glass-panel {
-            background: rgba(18, 22, 31, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
 
-        .glass-panel:hover {
-            border-color: rgba(245, 158, 11, 0.35);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(245, 158, 11, 0.12);
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* Золотистий градієнтний текст */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 45%, #D97706 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #07130b;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .hero {
+      padding: 46px 0 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.15);
+      color: #9ec0ff;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #9ec0ff;
+      margin: 10px 0 6px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    .result-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .result-total {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .lead-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      z-index: 60;
+      display: none;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
-<body class="bg-grid min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
-
-    <!-- Фонові світлові плями -->
-    <div class="ambient-glow-1"></div>
-    <div class="ambient-glow-2"></div>
-
-    <!-- Спливаюче сповіщення (Toast) замість alert() -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="bg-[#161B26]/95 border border-amber-400/40 text-amber-100 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium backdrop-blur-xl">
-            <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </span>
-            <span id="toastText">Скопійовано!</span>
-        </div>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" id="navBrand">Вадим Соловйов</a>
+      <nav class="nav-links">
+        <a href="#services">Послуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#brief">Заявка</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="openAdminBtn">Адмін</button>
+      </nav>
     </div>
+  </header>
 
-    <!-- Навігаційна панель -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B0D12]/80 backdrop-blur-xl">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex items-center justify-between">
-            <!-- Логотип / Ім'я -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-base tracking-tight shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                    ВС
-                </div>
-                <div>
-                    <span class="font-bold text-white tracking-tight text-base sm:text-lg block leading-none">Вадим Соловйов</span>
-                    <span class="text-[11px] text-amber-400/90 font-medium tracking-wider uppercase mt-0.5 block">AI Web Studio</span>
-                </div>
-            </a>
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <span class="badge" id="heroBadge">Сайти-візитки • Лендінги • Сторінки для бізнесу</span>
+        <h1 id="heroTitle">Роблю сайти-візитки та сторінки під ключ для бізнесу й експертів</h1>
+        <p id="heroSubtitle">
+          Акуратна подача послуг, швидка адаптація під смартфон, форма заявки та зрозуміла структура без зайвого клопоту для клієнта.
+        </p>
+        <div class="hero-actions">
+          <a href="#brief" class="btn btn-primary" id="heroCtaPrimary">Замовити сайт</a>
+          <a href="#calc" class="btn btn-secondary" id="heroCtaSecondary">Розрахувати вартість</a>
+        </div>
+      </div>
+    </section>
 
-            <!-- Десктопне меню -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-amber-400 transition-colors">Про мене</a>
-                <a href="#services" class="hover:text-amber-400 transition-colors">Послуги</a>
-                <a href="#tools" class="hover:text-amber-400 transition-colors">Інструменти</a>
-                <a href="#contacts" class="hover:text-amber-400 transition-colors">Контакти</a>
-            </nav>
+    <section id="services">
+      <div class="container">
+        <h2>Формати сайтів, які я роблю</h2>
+        <p class="section-sub">Обери категорію або натисни «Обрати формат» — дані автоматично підставляться у форму заявки.</p>
 
-            <!-- Кнопки дій у шапці -->
-            <div class="flex items-center gap-2.5">
-                <button type="button" onclick="openHwModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-amber-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 px-3.5 py-2.5 rounded-xl transition-all cursor-pointer" title="Готовий опис проєкту для здачі домашнього завдання">
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                    <span>Опис для ДЗ</span>
-                </button>
-                <a href="#contacts" class="hidden sm:inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-md shadow-amber-500/20">
-                    Замовити сайт
-                </a>
-
-                <!-- Кнопка мобільного меню -->
-                <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Відкрити меню" class="md:hidden p-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 hover:text-amber-400 transition-colors cursor-pointer">
-                    <svg id="menuOpenIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                    <svg id="menuCloseIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
+        <div class="filters" id="categoryFilters">
+          <button type="button" class="filter-btn active" data-cat="all">Усі</button>
+          <button type="button" class="filter-btn" data-cat="vizitka">Візитки</button>
+          <button type="button" class="filter-btn" data-cat="landing">Лендінги</button>
+          <button type="button" class="filter-btn" data-cat="business">Бізнес та експерти</button>
         </div>
 
-        <!-- Мобільне випадаюче меню -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-[#0F131C]/95 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-2">
-            <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/[0.05] hover:text-amber-400 font-medium transition-colors">Про мене</a>
-            <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/[0.05] hover:text-amber-400 font-medium transition-colors">Послуги</a>
-            <a href="#tools" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/[0.05] hover:text-amber-400 font-medium transition-colors">Інструменти</a>
-            <a href="#contacts" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/[0.05] hover:text-amber-400 font-medium transition-colors">Контакти</a>
-            <div class="pt-2 flex flex-col gap-2">
-                <a href="#contacts" onclick="closeMobileMenu()" class="w-full text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl transition-colors">
-                    Замовити сайт
-                </a>
-                <button type="button" onclick="closeMobileMenu(); openHwModal();" class="w-full text-center bg-white/[0.05] border border-white/10 text-amber-300 font-medium py-3 rounded-xl">
-                    Скопіювати текст для ДЗ
-                </button>
+        <div class="grid-3" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="container">
+        <h2>Калькулятор орієнтовної вартості</h2>
+        <p class="section-sub">Прикинь бюджет під свій формат сайту, термін і додаткові опції.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="field">
+              <label for="calcType">Тип сайту</label>
+              <select id="calcType">
+                <option value="120" data-name="Сайт-візитка">Сайт-візитка (від $120)</option>
+                <option value="220" data-name="Лендінг під послугу/продукт">Лендінг під послугу/продукт (від $220)</option>
+                <option value="300" data-name="Сайт для локального бізнесу / компанії">Сайт для локального бізнесу / компанії (від $300)</option>
+                <option value="160" data-name="Сторінка експерта / портфоліо">Сторінка експерта / портфоліо (від $160)</option>
+              </select>
             </div>
+
+            <div class="field">
+              <label for="calcBlocks">Додаткові розділи / блоки: <span id="calcBlocksVal">2</span></label>
+              <input type="range" id="calcBlocks" min="0" max="8" value="2" />
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="calcUrgent" />
+              <label for="calcUrgent" style="margin: 0;">Прискорений термін (+25%)</label>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="calcSupport" />
+              <label for="calcSupport" style="margin: 0;">Щомісячний супровід і дрібні правки (+$40/міс)</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Орієнтовний підсумок</h3>
+            <p class="muted" id="calcBreakdown">База: Сайт-візитка ($120) + 2 доп. блоки ($40)</p>
+            <div class="result-box">
+              <div class="muted">Старт проєкту:</div>
+              <div class="result-total" id="calcTotal">$160</div>
+              <div class="muted" id="calcMonthly" style="margin-top: 6px;">Щомісячний супровід: $0/міс</div>
+            </div>
+            <div style="margin-top: 14px;">
+              <button type="button" class="btn btn-primary" id="applyCalcToBriefBtn">Перенести розрахунок у заявку</button>
+            </div>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="flex-1">
-        <!-- Головний екран (Hero Section) -->
-        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-24 sm:pb-28">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Ліва колонка: Текст та заклик до дії -->
-                <div class="lg:col-span-7 text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs sm:text-sm font-medium mb-6">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        <span>Розробник сайтів та цифрових рішень за допомогою ШІ</span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.15] mb-6">
-                        Створюю сучасні сайти та прототипи за допомогою 
-                        <span class="text-gold-gradient">штучного інтелекту</span> — швидко, стильно та під ключ
-                    </h1>
-
-                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
-                        Привіт! Я <strong class="text-slate-200 font-semibold">Вадим Соловйов</strong>. Поєдную можливості генеративного ШІ та сучасного вебдизайну, щоб запускати сайти-візитки, лендінги й інтерактивні прототипи в рази швидше за класичну розробку.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <a href="#contacts" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5">
-                            <span>Замовити сайт</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </a>
-
-                        <a href="#services" class="inline-flex items-center justify-center gap-2 bg-[#12161F] hover:bg-[#191F2C] text-slate-200 font-semibold text-base px-7 py-4 rounded-2xl border border-white/10 transition-all">
-                            <span>Переглянути послуги</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Права колонка: Візуальна картка студії / профілю -->
-                <div class="lg:col-span-5">
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                        
-                        <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/[0.07]">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg">
-                                    ВС
-                                </div>
-                                <div>
-                                    <h2 class="text-white font-bold text-lg">Вадим Соловйов</h2>
-                                    <p class="text-amber-400 text-xs font-medium">AI Web Developer</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                Доступний
-                            </span>
-                        </div>
-
-                        <div class="space-y-4 mb-6">
-                            <div class="flex items-start gap-3 bg-white/[0.02] p-3.5 rounded-2xl border border-white/[0.05]">
-                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <div class="text-sm font-semibold text-white">Швидкий запуск</div>
-                                    <div class="text-xs text-slate-400 mt-0.5">Від ідеї до готового адаптивного сайту за 1–3 дні</div>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3 bg-white/[0.02] p-3.5 rounded-2xl border border-white/[0.05]">
-                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <div class="text-sm font-semibold text-white">Адаптація під усі екрани</div>
-                                    <div class="text-xs text-slate-400 mt-0.5">Ідеальне відображення на смартфонах, планшетах і ПК</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between text-xs text-slate-400 pt-2">
-                            <span>Стек: Google AI Studio • Gemini</span>
-                            <a href="#contacts" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Обговорити ідею →</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Секція «Про мене» -->
-        <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-            <div class="glass-panel rounded-3xl p-7 sm:p-12 relative overflow-hidden">
-                <div class="max-w-3xl">
-                    <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">
-                        Про мене
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-5">
-                        Сучасний підхід до створення вебсайтів без зайвої бюрократії
-                    </h2>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
-                        Спеціалізуюся на створенні сучасних односторінкових сайтів, лендінгів та візиток з використанням передових ШІ-інструментів. Допомагаю бізнесу, експертам та проєктам швидко отримати якісну присутність в інтернеті без зайвих витрат часу.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/[0.08]">
-                        <div class="bg-[#0B0D12]/60 rounded-2xl p-4 border border-white/[0.05]">
-                            <div class="text-amber-400 font-extrabold text-xl mb-1">100%</div>
-                            <div class="text-xs sm:text-sm text-slate-400">Адаптивна верстка під мобільні пристрої</div>
-                        </div>
-                        <div class="bg-[#0B0D12]/60 rounded-2xl p-4 border border-white/[0.05]">
-                            <div class="text-amber-400 font-extrabold text-xl mb-1">AI-Driven</div>
-                            <div class="text-xs sm:text-sm text-slate-400">Використання найновіших моделей Google AI</div>
-                        </div>
-                        <div class="bg-[#0B0D12]/60 rounded-2xl p-4 border border-white/[0.05]">
-                            <div class="text-amber-400 font-extrabold text-xl mb-1">Під ключ</div>
-                            <div class="text-xs sm:text-sm text-slate-400">Від структури й текстів до готового коду</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Секція «Послуги» (3 картки) -->
-        <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">
-                    Послуги
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-                    Рішення для вашого бренду та бізнесу
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Оберіть формат сайту, який найкраще відповідає вашим завданням
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Картка 1 -->
-                <div class="glass-panel rounded-3xl p-7 flex flex-col justify-between group hover:-translate-y-1.5">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/25 text-amber-400 flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">
-                            Сайти-візитки та портфоліо
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Структуровані сторінки для фахівців, експертів і фрілансерів. Підкреслюють вашу експертизу, демонструють навички та спрощують контакт із клієнтами.
-                        </p>
-                    </div>
-                    <a href="#contacts" onclick="prefillService('Сайт-візитка / портфоліо')" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">
-                        <span>Замовити візитку</span>
-                        <span>→</span>
-                    </a>
-                </div>
-
-                <!-- Картка 2 -->
-                <div class="glass-panel rounded-3xl p-7 flex flex-col justify-between group hover:-translate-y-1.5 relative">
-                    <div class="absolute top-5 right-5 text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full">
-                        Популярне
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/25 text-amber-400 flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">
-                            Лендінги для бізнесу та послуг
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Сучасні сайти з продуманою подачею та формою заявок. Фокус на перевагах вашого продукту, довірі клієнтів та зручній конверсії з будь-якого пристрою.
-                        </p>
-                    </div>
-                    <a href="#contacts" onclick="prefillService('Лендінг для бізнесу та послуг')" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">
-                        <span>Замовити лендінг</span>
-                        <span>→</span>
-                    </a>
-                </div>
-
-                <!-- Картка 3 -->
-                <div class="glass-panel rounded-3xl p-7 flex flex-col justify-between group hover:-translate-y-1.5">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/25 text-amber-400 flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">
-                            Швидке прототипування
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Перетворення вашої ідеї на готовий інтерактивний сайт за короткий термін. Ідеально для тестування ніші, презентації стартапу або швидкого запуску проєкту.
-                        </p>
-                    </div>
-                    <a href="#contacts" onclick="prefillService('Швидке прототипування ідеї')" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">
-                        <span>Створити прототип</span>
-                        <span>→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Секція «Навички та інструменти» -->
-        <section id="tools" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-            <div class="glass-panel rounded-3xl p-7 sm:p-10">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-                    <div>
-                        <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">
-                            Технологічний стек
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                            Навички та інструменти
-                        </h2>
-                    </div>
-                    <p class="text-slate-400 text-sm max-w-md">
-                        Натисніть на будь-який інструмент, щоб дізнатися, як я застосовую його у розробці вашого сайту.
-                    </p>
-                </div>
-
-                <!-- Інтерактивні теги інструментів -->
-                <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Заповнюється скриптом для інтерактивного виділення -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Секція «Контакти» -->
-        <section id="contacts" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                <!-- Ліва колонка: Контактна інформація та копіювання Email -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">
-                            Контакти
-                        </div>
-                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-                            Готові обговорити ваш майбутній сайт?
-                        </h2>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-                            Залиште заявку через форму поруч або напишіть напряму на електронну пошту. Опишіть коротко вашу ідею — і я запропоную оптимальне рішення.
-                        </p>
-                    </div>
-
-                    <!-- Картка швидкого зв'язку по Email -->
-                    <div class="glass-panel rounded-3xl p-6">
-                        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">
-                            Електронна пошта
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <a href="mailto:denebor2@gmail.com" class="text-lg sm:text-xl font-bold text-white hover:text-amber-400 transition-colors break-all">
-                                denebor2@gmail.com
-                            </a>
-                            <button type="button" id="copyEmailBtn" onclick="copyEmail()" class="inline-flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all active:scale-95 cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                </svg>
-                                <span id="copyEmailBtnText">Скопіювати Email</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Права колонка: Інтерактивна форма замовлення -->
-                <div class="lg:col-span-7">
-                    <div class="glass-panel rounded-3xl p-6 sm:p-9">
-                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                                        Ваше ім'я *
-                                    </label>
-                                    <input type="text" id="clientName" required placeholder="Олександр" class="w-full bg-[#0B0D12]/90 border border-white/10 focus:border-amber-400 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors">
-                                </div>
-
-                                <div>
-                                    <label for="clientContact" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                                        Telegram або Email *
-                                    </label>
-                                    <input type="text" id="clientContact" required placeholder="@username або email@gmail.com" class="w-full bg-[#0B0D12]/90 border border-white/10 focus:border-amber-400 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="projectDetails" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                                    Опис проєкту *
-                                </label>
-                                <textarea id="projectDetails" rows="4" required placeholder="Напишіть, який сайт вам потрібен (наприклад: сайт-візитка для експерта, лендінг послуг або прототип)..." class="w-full bg-[#0B0D12]/90 border border-white/10 focus:border-amber-400 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-base py-4 px-6 rounded-2xl shadow-lg shadow-amber-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
-                                <span>Надіслати заявку</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                                </svg>
-                            </button>
-
-                            <!-- Блок миттєвого підтвердження відправки форми -->
-                            <div id="formSuccessBanner" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm text-emerald-200 flex items-start gap-3">
-                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                <div>
-                                    <div class="font-bold text-emerald-300">Заявку успішно сформовано!</div>
-                                    <p id="formSuccessDetails" class="text-xs text-emerald-200/90 mt-1">
-                                        Дякую за звернення! Я зв'яжуся з вами найближчим часом. Ви також можете продублювати запит на denebor2@gmail.com.
-                                    </p>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Футер з повним ім'ям -->
-    <footer class="border-t border-white/[0.06] bg-[#080A0E] py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <div class="text-sm font-bold text-white">Соловйов Вадим Олексійович</div>
-                <div class="text-xs text-slate-400 mt-0.5">Розробник сайтів та цифрових рішень за допомогою ШІ</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-                <a href="mailto:denebor2@gmail.com" class="hover:text-amber-400 transition-colors">denebor2@gmail.com</a>
-                <span>•</span>
-                <button type="button" onclick="openHwModal()" class="text-amber-400/90 hover:text-amber-300 underline cursor-pointer">
-                    Текст для здачі ДЗ
-                </button>
-            </div>
+    <section id="process">
+      <div class="container">
+        <h2>Як проходить робота</h2>
+        <p class="section-sub">Прозорий процес без зайвої технічної плутанини для тебе.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num">КРОК 01</span>
+            <h3>Короткий бриф</h3>
+            <p class="muted">Фіксуємо мету сайту, твої послуги, контакти та приклади, які подобаються.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">КРОК 02</span>
+            <h3>Структура та тексти</h3>
+            <p class="muted">Складаємо логічну послідовність блоків, щоб клієнт швидко зрозумів пропозицію.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">КРОК 03</span>
+            <h3>Збірка й адаптація</h3>
+            <p class="muted">Верстаю сайт, перевіряю зручність на смартфоні та комп'ютері, підключаю форму.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">КРОК 04</span>
+            <h3>Правки</h3>
+            <p class="muted">Вносимо узгоджені уточнення по текстах, фото, кольорах і акцентах.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">КРОК 05</span>
+            <h3>Публікація</h3>
+            <p class="muted">Розміщуємо сайт на хостингу / GitHub Pages / домені та перевіряємо роботу всіх кнопок.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">КРОК 06</span>
+            <h3>Передача та підтримка</h3>
+            <p class="muted">Отримуєш готовий сайт і за бажанням — спокійний супровід на майбутнє.</p>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Модальне вікно для швидкого копіювання тексту здачі домашнього завдання -->
-    <div id="hwModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-[#12161F] border border-amber-400/30 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-white">Текст для здачі домашнього завдання</h3>
-                <button type="button" onclick="closeHwModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+    <section id="faq">
+      <div class="container">
+        <h2>Часті запитання</h2>
+        <p class="section-sub">Коротко про головне перед стартом.</p>
+
+        <details>
+          <summary>Чи підійде сайт-візитка, якщо я тільки запускаю напрямок або послугу?</summary>
+          <p>Так. Візитка чи лендінг допомагає зібрати інформацію про тебе та послуги в одному місці, щоб скидати посилання клієнтам у месенджерах чи соцмережах.</p>
+        </details>
+        <details>
+          <summary>Чи буде сайт нормально відкриватися на телефоні?</summary>
+          <p>Так, адаптивність під смартфони та планшети перевіряється обов'язково перед здачею.</p>
+        </details>
+        <details>
+          <summary>Що потрібно від мене для старту?</summary>
+          <p>Короткий опис того, що ти продаєш або чим займаєшся, контакти, фото/логотип (якщо є) і приклад стилю, який відгукується.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="brief">
+      <div class="container">
+        <h2>Заявка на створення сайту</h2>
+        <p class="section-sub">Заповни форму або напиши напряму на пошту <strong id="contactEmailText">denebor2@gmail.com</strong>.</p>
+
+        <div class="grid-2">
+          <form class="card" id="briefForm">
+            <div class="field">
+              <label for="clientName">Ім'я або назва проєкту</label>
+              <input type="text" id="clientName" placeholder="Наприклад: Олександр / Студія ремонту" required />
             </div>
-            <p class="text-xs text-slate-400 mb-3">
-                Скопіюйте цей готовий опис та вставте його у поле «Ваша відповідь» на навчальній платформі:
-            </p>
-            <div id="hwSummaryText" class="bg-[#0B0D12] border border-white/10 rounded-2xl p-4 text-sm text-slate-200 leading-relaxed mb-5">
-                Створив персональний сайт-візитку розробника сайтів на базі ШІ (Вадим Соловйов) за допомогою Google AI Studio та Gemini. На сторінці реалізовано темний графітовий дизайн із золотистими акцентами, адаптивну навігацію, 3 картки послуг, інтерактивний блок інструментів та робочу форму зворотного зв'язку з функцією швидкого копіювання пошти.
+
+            <div class="field">
+              <label for="clientContact">Контакт (Telegram, телефон або email)</label>
+              <input type="text" id="clientContact" placeholder="@username або +380..." required />
             </div>
-            <div class="flex items-center justify-end gap-3">
-                <button type="button" onclick="closeHwModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition-colors cursor-pointer">
-                    Закрити
-                </button>
-                <button type="button" onclick="copyHwText()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                    </svg>
-                    <span>Скопіювати текст</span>
-                </button>
+
+            <div class="field">
+              <label for="clientFormat">Формат сайту</label>
+              <select id="clientFormat">
+                <option value="Сайт-візитка">Сайт-візитка</option>
+                <option value="Лендінг під послугу/продукт">Лендінг під послугу/продукт</option>
+                <option value="Сайт для локального бізнесу">Сайт для локального бізнесу</option>
+                <option value="Сторінка експерта / портфоліо">Сторінка експерта / портфоліо</option>
+              </select>
             </div>
+
+            <div class="field">
+              <label for="clientNote">Коротко про задачу та побажання</label>
+              <textarea id="clientNote" placeholder="Які послуги пропонуєш, які блоки потрібні, чи є терміни..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Надіслати заявку</button>
+              <button type="button" class="btn btn-secondary" id="copyEmailBtn">Копіювати email</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h3>Прямий зв'язок</h3>
+            <p class="muted">Автор сайтів і сторінок: <strong id="authorNameText">Вадим Соловйов</strong></p>
+            <p class="muted">Пошта для брифів і матеріалів: <strong id="authorEmailText2">denebor2@gmail.com</strong></p>
+            <p class="muted">Формат роботи: від швидких візиток до продуманих сторінок під конкретну нішу.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="container">
+        <h2>Панель адміністратора</h2>
+        <p class="section-sub">Клієнтське керування контентом і заявками (збереження в localStorage + експорт готового index.html).</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Головні тексти та доступ</h3>
+            <div class="field">
+              <label for="admHeroTitle">Головний заголовок</label>
+              <input type="text" id="admHeroTitle" />
+            </div>
+            <div class="field">
+              <label for="admHeroSubtitle">Підзаголовок</label>
+              <textarea id="admHeroSubtitle"></textarea>
+            </div>
+            <div class="field">
+              <label for="admEmail">Контактний email</label>
+              <input type="text" id="admEmail" />
+            </div>
+            <div class="field">
+              <label for="admPassword">Новий пароль адмін-панелі</label>
+              <input type="text" id="admPassword" />
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-success btn-sm" id="saveAdminTextsBtn">Зберегти зміни</button>
+              <button type="button" class="btn btn-primary btn-sm" id="exportHtmlBtn">Експортувати index.html</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetDataBtn">Скинути до дефолту</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Додати картку послуги / формату</h3>
+            <div class="field">
+              <label for="newSrvTitle">Назва формату</label>
+              <input type="text" id="newSrvTitle" placeholder="Наприклад: Сайт для майстра / салон" />
+            </div>
+            <div class="field">
+              <label for="newSrvCat">Категорія</label>
+              <select id="newSrvCat">
+                <option value="vizitka">Візитки</option>
+                <option value="landing">Лендінги</option>
+                <option value="business">Бізнес та експерти</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newSrvPrice">Орієнтовна ціна</label>
+              <input type="text" id="newSrvPrice" placeholder="від $140" />
+            </div>
+            <div class="field">
+              <label for="newSrvDesc">Опис</label>
+              <textarea id="newSrvDesc" placeholder="Що входить у цей формат сайту"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">Додати формат</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Послуги (видалення)</h3>
+          <div id="adminServicesList"></div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Отримані заявки (з localStorage)</h3>
+          <div id="adminLeadsList"></div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;" id="exportBoxWrap">
+          <h3>Експортований код index.html</h3>
+          <p class="muted">Скопіюй цей код і повністю заміни ним вміст <code>index.html</code> на GitHub.</p>
+          <textarea id="exportedCodeArea" style="min-height: 180px; font-family: monospace; font-size: 0.82rem;"></textarea>
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyExportedBtn">Копіювати код</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <span id="footerAuthor">© Вадим Соловйов • Сайти-візитки та сторінки для бізнесу</span>
+      <span id="footerEmail">denebor2@gmail.com</span>
     </div>
+  </footer>
 
-    <script>
-        // Перелік навичок та інструментів з детальним описом
-        const toolsList = [
-            {
-                name: "Google AI Studio",
-                tag: "Розробка та прототипи",
-                desc: "Створення інтерактивних вебзастосунків, тестування системних інструкцій та швидке розгортання проєктів."
-            },
-            {
-                name: "Gemini",
-                tag: "Генерація коду та контенту",
-                desc: "Проєктування архітектури сайту, написання чистого коду, створення структури та переконливих текстів."
-            },
-            {
-                name: "Промпт-інжиніринг",
-                tag: "Точне керування ШІ",
-                desc: "Формування чітких технічних завдань для нейромереж, щоб отримати прогнозований та якісний результат."
-            },
-            {
-                name: "Прототипування веб-інтерфейсів",
-                tag: "UI/UX структура",
-                desc: "Продумана логіка блоків, зручна навігація, візуальна ієрархія та акценти на цільових діях користувача."
-            },
-            {
-                name: "Адаптивний дизайн",
-                tag: "Mobile-First підхід",
-                desc: "Коректне та естетичне відображення сайту на смартфонах, планшетах і широкоформатних моніторах."
+  <div class="toast" id="toast"></div>
+
+  <script id="INITIAL_STATE_DATA" type="application/json">
+  {
+    "author": "Вадим Соловйов",
+    "email": "denebor2@gmail.com",
+    "adminPass": "admin2026",
+    "heroBadge": "Сайти-візитки • Лендінги • Сторінки для бізнесу",
+    "heroTitle": "Роблю сайти-візитки та сторінки під ключ для бізнесу й експертів",
+    "heroSubtitle": "Акуратна подача послуг, швидка адаптація під смартфон, форма заявки та зрозуміла структура без зайвого клопоту для клієнта.",
+    "services": [
+      {
+        "id": "s1",
+        "title": "Сайт-візитка",
+        "cat": "vizitka",
+        "price": "від $120",
+        "desc": "Компактна сторінка з описом послуг, перевагами, прикладами та формою зв'язку."
+      },
+      {
+        "id": "s2",
+        "title": "Лендінг під послугу або акцію",
+        "cat": "landing",
+        "price": "від $220",
+        "desc": "Сторінка з фокусом на одну конкретну пропозицію, сценарії вигоди, FAQ та заявку."
+      },
+      {
+        "id": "s3",
+        "title": "Сторінка для локального бізнесу",
+        "cat": "business",
+        "price": "від $250",
+        "desc": "Підійде для студій, майстерень, сервісів та фахівців, яким потрібні локальні звернення."
+      },
+      {
+        "id": "s4",
+        "title": "Картка експерта / портфоліо",
+        "cat": "business",
+        "price": "від $160",
+        "desc": "Особиста сторінка з компетенціями, формати роботи, кейсами та прямим записом."
+      }
+    ],
+    "leads": []
+  }
+  </script>
+
+  <script>
+    const STORAGE_KEY = "vadym_vizitka_site_state_v1";
+
+    function getDefaultState() {
+      const raw = document.getElementById("INITIAL_STATE_DATA").textContent;
+      return JSON.parse(raw);
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(saved) };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeCategory = "all";
+    let adminUnlocked = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        t.style.display = "none";
+      }, 2400);
+    }
+
+    function renderPage() {
+      document.getElementById("navBrand").textContent = state.author;
+      document.getElementById("heroBadge").textContent = state.heroBadge;
+      document.getElementById("heroTitle").textContent = state.heroTitle;
+      document.getElementById("heroSubtitle").textContent = state.heroSubtitle;
+      document.getElementById("contactEmailText").textContent = state.email;
+      document.getElementById("authorNameText").textContent = state.author;
+      document.getElementById("authorEmailText2").textContent = state.email;
+      document.getElementById("footerAuthor").textContent = "© " + state.author + " • Сайти-візитки та сторінки для бізнесу";
+      document.getElementById("footerEmail").textContent = state.email;
+
+      renderServices();
+      updateCalc();
+      if (adminUnlocked) renderAdmin();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      const filtered = activeCategory === "all"
+        ? state.services
+        : state.services.filter(s => s.cat === activeCategory);
+
+      grid.innerHTML = filtered.map(srv => `
+        <div class="card">
+          <h3>${escapeHtml(srv.title)}</h3>
+          <p class="muted">${escapeHtml(srv.desc)}</p>
+          <div class="price-tag">${escapeHtml(srv.price)}</div>
+          <button type="button" class="btn btn-secondary btn-sm select-srv-btn" data-title="${escapeAttr(srv.title)}">
+            Обрати цей формат
+          </button>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".select-srv-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const fmtSelect = document.getElementById("clientFormat");
+          const title = btn.getAttribute("data-title");
+          let matched = false;
+          for (const opt of fmtSelect.options) {
+            if (opt.value === title) {
+              fmtSelect.value = title;
+              matched = true;
+              break;
             }
-        ];
-
-        let activeToolIndex = 0;
-
-        // Рендер карток інструментів при завантаженні сторінки
-        document.addEventListener("DOMContentLoaded", () => {
-            renderTools();
+          }
+          if (!matched) {
+            const customOpt = new Option(title, title, true, true);
+            fmtSelect.add(customOpt);
+          }
+          document.getElementById("brief").scrollIntoView({ behavior: "smooth" });
+          showToast("Обрано: " + title);
         });
+      });
+    }
 
-        function renderTools() {
-            const grid = document.getElementById("toolsGrid");
-            if (!grid) return;
-            grid.innerHTML = "";
+    function updateCalc() {
+      const typeSelect = document.getElementById("calcType");
+      const base = Number(typeSelect.value) || 120;
+      const baseName = typeSelect.options[typeSelect.selectedIndex].dataset.name;
+      const blocks = Number(document.getElementById("calcBlocks").value) || 0;
+      const urgent = document.getElementById("calcUrgent").checked;
+      const support = document.getElementById("calcSupport").checked;
 
-            toolsList.forEach((tool, idx) => {
-                const isActive = idx === activeToolIndex;
-                const card = document.createElement("button");
-                card.type = "button";
-                card.onclick = () => {
-                    activeToolIndex = idx;
-                    renderTools();
-                };
+      document.getElementById("calcBlocksVal").textContent = String(blocks);
 
-                card.className = isActive
-                    ? "text-left p-5 rounded-2xl bg-amber-500/10 border border-amber-400/50 transition-all cursor-pointer shadow-lg shadow-amber-500/5"
-                    : "text-left p-5 rounded-2xl bg-[#0B0D12]/70 hover:bg-[#0B0D12] border border-white/[0.07] hover:border-white/20 transition-all cursor-pointer";
+      const blocksCost = blocks * 20;
+      let total = base + blocksCost;
+      if (urgent) total = Math.round(total * 1.25);
 
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="font-bold text-base ${isActive ? 'text-amber-300' : 'text-white'}">${tool.name}</span>
-                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${isActive ? 'bg-amber-400/20 text-amber-300' : 'bg-white/[0.05] text-slate-400'}">
-                            ${tool.tag}
-                        </span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${tool.desc}</p>
-                `;
+      const monthly = support ? 40 : 0;
 
-                grid.appendChild(card);
-            });
-        }
+      document.getElementById("calcBreakdown").textContent =
+        `База: ${baseName} ($${base}) + ${blocks} доп. блоків ($${blocksCost})` + (urgent ? " + терміновість (+25\%)" : ""); document.getElementById("calcTotal").textContent = `$${total}`; document.getElementById("calcMonthly").textContent = `Щомісячний супровід: $${monthly}/міс`; }  document.getElementById("categoryFilters").addEventListener("click", (e) => { const btn = e.target.closest(".filter-btn"); if (!btn) return; document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeCategory = btn.dataset.cat; renderServices(); });  ["calcType", "calcBlocks", "calcUrgent", "calcSupport"].forEach(id => { document.getElementById(id).addEventListener("input", updateCalc); document.getElementById(id).addEventListener("change", updateCalc); });  document.getElementById("applyCalcToBriefBtn").addEventListener("click", () => { const typeSelect = document.getElementById("calcType"); const baseName = typeSelect.options[typeSelect.selectedIndex].dataset.name; const totalText = document.getElementById("calcTotal").textContent; const monthlyText = document.getElementById("calcMonthly").textContent; const noteEl = document.getElementById("clientNote"); const summaryLine = `Орієнтовний розрахунок: ${baseName}, старт ${totalText},${monthlyText}.`;
+      noteEl.value = noteEl.value ? `${noteEl.value}\n${summaryLine}` : summaryLine;
+      document.getElementById("brief").scrollIntoView({ behavior: "smooth" });
+      showToast("Розрахунок перенесено в заявку");
+    });
 
-        // Управління мобільним меню
-        function toggleMobileMenu() {
-            const menu = document.getElementById("mobileMenu");
-            const openIcon = document.getElementById("menuOpenIcon");
-            const closeIcon = document.getElementById("menuCloseIcon");
-            const isHidden = menu.classList.contains("hidden");
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(state.email);
+      showToast("Скопійовано: " + state.email);
+    });
 
-            if (isHidden) {
-                menu.classList.remove("hidden");
-                openIcon.classList.add("hidden");
-                closeIcon.classList.remove("hidden");
-            } else {
-                closeMobileMenu();
+    document.getElementById("briefForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lead = {
+        id: "l_" + Date.now(),
+        name: document.getElementById("clientName").value.trim(),
+        contact: document.getElementById("clientContact").value.trim(),
+        format: document.getElementById("clientFormat").value,
+        note: document.getElementById("clientNote").value.trim(),
+        status: "Нова",
+        createdAt: new Date().toLocaleString("uk-UA")
+      };
+      state.leads.unshift(lead);
+      saveState();
+      e.target.reset();
+      if (adminUnlocked) renderAdmin();
+      showToast("Заявку збережено! Можеш також написати на " + state.email);
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      const panel = document.getElementById("adminPanel");
+      if (adminUnlocked) {
+        panel.classList.toggle("hidden");
+        return;
+      }
+      const pwd = prompt("Введи пароль адміністратора:");
+      if (pwd === null) return;
+      if (pwd === state.adminPass) {
+        adminUnlocked = true;
+        panel.classList.remove("hidden");
+        renderAdmin();
+        panel.scrollIntoView({ behavior: "smooth" });
+        showToast("Вхід в адмін-панель виконано");
+      } else {
+        showToast("Невірний пароль");
+      }
+    });
+
+    function renderAdmin() {
+      document.getElementById("admHeroTitle").value = state.heroTitle;
+      document.getElementById("admHeroSubtitle").value = state.heroSubtitle;
+      document.getElementById("admEmail").value = state.email;
+      document.getElementById("admPassword").value = state.adminPass;
+
+      const srvList = document.getElementById("adminServicesList");
+      srvList.innerHTML = state.services.map(s => `
+        <div class="lead-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <strong>${escapeHtml(s.title)}</strong> — <span class="muted">${escapeHtml(s.price)}</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm del-srv-btn" data-id="${escapeAttr(s.id)}">Видалити</button>
+        </div>
+      `).join("");
+
+      srvList.querySelectorAll(".del-srv-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state.services = state.services.filter(x => x.id !== id);
+          saveState();
+          renderPage();
+          showToast("Формат видалено");
+        });
+      });
+
+      const leadsList = document.getElementById("adminLeadsList");
+      if (!state.leads.length) {
+        leadsList.innerHTML = '<p class="muted">Поки що заявок немає.</p>';
+      } else {
+        leadsList.innerHTML = state.leads.map(l => `
+          <div class="lead-item">
+            <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <strong>${escapeHtml(l.name)}</strong>
+              <span class="muted">${escapeHtml(l.createdAt)}</span>
+            </div>
+            <div class="muted">Контакт: ${escapeHtml(l.contact)} • Формат: ${escapeHtml(l.format)}</div>${l.note ? `<div style="margin-top: 6px;">${escapeHtml(l.note)}</div>` : ""}
+            <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+              <span class="muted">Статус:</span>
+              <select class="lead-status-sel" data-id="${escapeAttr(l.id)}" style="width: auto; padding: 5px 10px;">
+                <option value="Нова" ${l.status === "Нова" ? "selected" : ""}>Нова</option>
+                <option value="В роботі" ${l.status === "В роботі" ? "selected" : ""}>В роботі</option>
+                <option value="Завершено" ${l.status === "Завершено" ? "selected" : ""}>Завершено</option>
+              </select>
+            </div>
+          </div>
+        `).join("");
+
+        leadsList.querySelectorAll(".lead-status-sel").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const lead = state.leads.find(x => x.id === sel.dataset.id);
+            if (lead) {
+              lead.status = sel.value;
+              saveState();
+              showToast("Статус оновлено");
             }
-        }
+          });
+        });
+      }
+    }
 
-        function closeMobileMenu() {
-            document.getElementById("mobileMenu").classList.add("hidden");
-            document.getElementById("menuOpenIcon").classList.remove("hidden");
-            document.getElementById("menuCloseIcon").classList.add("hidden");
-        }
+    document.getElementById("saveAdminTextsBtn").addEventListener("click", () => {
+      state.heroTitle = document.getElementById("admHeroTitle").value.trim() || state.heroTitle;
+      state.heroSubtitle = document.getElementById("admHeroSubtitle").value.trim() || state.heroSubtitle;
+      state.email = document.getElementById("admEmail").value.trim() || state.email;
+      state.adminPass = document.getElementById("admPassword").value.trim() || state.adminPass;
+      saveState();
+      renderPage();
+      showToast("Зміни збережено в localStorage");
+    });
 
-        // Підстановка обраної послуги в поле опису форми
-        function prefillService(serviceTitle) {
-            const detailsField = document.getElementById("projectDetails");
-            if (detailsField && !detailsField.value.trim()) {
-                detailsField.value = `Цікавить розробка: ${serviceTitle}. `;
-            }
-        }
+    document.getElementById("addServiceBtn").addEventListener("click", () => {
+      const title = document.getElementById("newSrvTitle").value.trim();
+      const cat = document.getElementById("newSrvCat").value;
+      const price = document.getElementById("newSrvPrice").value.trim() || "за домовленістю";
+      const desc = document.getElementById("newSrvDesc").value.trim() || "Індивідуальна збірка під задачу клієнта.";
+      if (!title) {
+        showToast("Вкажи назву формату");
+        return;
+      }
+      state.services.push({
+        id: "s_" + Date.now(),
+        title,
+        cat,
+        price,
+        desc
+      });
+      document.getElementById("newSrvTitle").value = "";
+      document.getElementById("newSrvPrice").value = "";
+      document.getElementById("newSrvDesc").value = "";
+      saveState();
+      renderPage();
+      showToast("Формат додано");
+    });
 
-        // Копіювання електронної пошти з візуальним відгуком «Скопійовано!»
-        function copyEmail() {
-            const email = "denebor2@gmail.com";
-            copyTextSafe(email, () => {
-                const btnText = document.getElementById("copyEmailBtnText");
-                const originalText = btnText.textContent;
-                btnText.textContent = "Скопійовано!";
-                showToast("Скопійовано! Пошта denebor2@gmail.com у буфері обміну");
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      renderPage();
+      showToast("Налаштування скинуто до стандартних");
+    });
 
-                setTimeout(() => {
-                    btnText.textContent = originalText;
-                }, 2500);
-            });
-        }
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      const exportPayload = {
+        ...state,
+        leads: []
+      };
+      const jsonStr = JSON.stringify(exportPayload, null, 2);
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#adminPanel")?.classList.add("hidden");
+      const dataScript = clone.querySelector("#INITIAL_STATE_DATA");
+      if (dataScript) dataScript.textContent = "\n" + jsonStr + "\n  ";
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const area = document.getElementById("exportedCodeArea");
+      area.value = fullHtml;
+      showToast("Згенеровано код index.html з поточними текстами та послугами");
+    });
 
-        // Обробка відправки контактної форми
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById("clientName").value.trim();
-            const contact = document.getElementById("clientContact").value.trim();
-            const banner = document.getElementById("formSuccessBanner");
-            const detailsText = document.getElementById("formSuccessDetails");
+    document.getElementById("copyExportedBtn").addEventListener("click", () => {
+      const val = document.getElementById("exportedCodeArea").value;
+      if (!val) return;
+      navigator.clipboard?.writeText(val);
+      showToast("Експортований index.html скопійовано");
+    });
 
-            detailsText.textContent = `Дякую, ${name}! Вашу заявку прийнято. Я зв'яжуся з вами за контактом (${contact}) найближчим часом.`;
-            banner.classList.remove("hidden");
-            showToast("Заявку успішно надіслано!");
-            event.target.reset();
-        }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-        // Модальне вікно для ДЗ
-        function openHwModal() {
-            const modal = document.getElementById("hwModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
 
-        function closeHwModal() {
-            const modal = document.getElementById("hwModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function copyHwText() {
-            const text = document.getElementById("hwSummaryText").textContent.trim();
-            copyTextSafe(text, () => {
-                showToast("Скопійовано! Текст для здачі ДЗ готовий до вставки");
-                closeHwModal();
-            });
-        }
-
-        // Універсальне копіювання тексту (працює в iframe)
-        function copyTextSafe(text, onSuccess) {
-            const textarea = document.createElement("textarea");
-            textarea.value = text;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand("copy");
-                if (onSuccess) onSuccess();
-            } catch (err) {
-                showToast("Не вдалося скопіювати");
-            }
-            document.body.removeChild(textarea);
-        }
-
-        // Показ Toast-сповіщення
-        let toastTimer;
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            const toastText = document.getElementById("toastText");
-            toastText.textContent = message;
-
-            toast.classList.remove("opacity-0", "translate-y-4");
-            toast.classList.add("opacity-100", "translate-y-0");
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove("opacity-100", "translate-y-0");
-                toast.classList.add("opacity-0", "translate-y-4");
-            }, 3000);
-        }
-    </script>
+    renderPage();
+  </script>
 </body>
 </html>
-```
